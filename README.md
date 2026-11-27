@@ -41,15 +41,19 @@ You can use AI development tools, such as Visual Studio Code with GitHub Copilot
 
 Before making changes, review the existing files in `backend/` and `frontend/` and run the starter application.
 
-### Run the Backend
+### Run the Current Application
 
 ```bash
-cd backend
 npm install
-node server.js
+npm run build
+npm start
 ```
 
-The starter server runs at `http://localhost:3000`.
+Make sure MongoDB Community Edition is running locally before starting the application. The checked-in `.env` uses `mongodb://127.0.0.1:27017/cis3339_homework1`; the server starts at `http://localhost:3000` and serves the production frontend there.
+
+The application includes student management, course management, and course enrollment, with MongoDB persistence and cascading enrollment cleanup when a student or course is deleted.
+
+For frontend development with Vite, run `npm run dev` in one terminal and `npm start` in another. The Vite server proxies `/api` requests to the Express server.
 
 ### Review the Frontend
 
@@ -296,6 +300,14 @@ Your own README must clearly state:
 - Check the frontend API base URL or development proxy configuration.
 - Check the browser console and the server terminal for error messages.
 
+### Run the Automated Model Tests
+
+```bash
+npm test
+```
+
+These tests verify model validation and unique index definitions. Also run the manual workflow above with MongoDB running to verify persisted API behavior.
+
 ### The Production Page Is Blank or Returns 404
 
 - Run `npm run build` again and confirm that the production assets are generated.
@@ -303,7 +315,7 @@ Your own README must clearly state:
 
 ### A Dependency Is Missing
 
-Run `npm install` in each directory that contains a `package.json`, following your project's documented setup procedure.
+Run `npm install` from the repository root to install all workspace dependencies.
 
 ---
 
