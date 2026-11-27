@@ -1,7 +1,6 @@
-require('dotenv').config();
-
 const express = require('express');
 const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const mongoose = require('mongoose');
 const Student = require('./models/Student');
 const Course = require('./models/Course');
