@@ -1,5 +1,8 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
+import FeedbackMessage from '../components/FeedbackMessage.vue';
+import IconBadge from '../components/IconBadge.vue';
+import PageHeading from '../components/PageHeading.vue';
 import { useCoursesStore } from '../stores/courses';
 import { useEnrollmentsStore } from '../stores/enrollments';
 import { useStudentsStore } from '../stores/students';
@@ -48,28 +51,24 @@ async function addEnrollment() {
 </script>
 
 <template>
-  <section class="page-heading">
-    <div>
-      <p class="eyebrow">STUDENT REGISTRATION</p>
-      <h1>Course enrollments</h1>
-      <p class="subtitle">Enroll students and review each course roster.</p>
-    </div>
-    <div class="record-count" aria-live="polite">
-      <span class="count-number">{{ enrollmentsStore.enrollments.length }}</span>
-      <span>in selected course</span>
-    </div>
-  </section>
+  <PageHeading
+    eyebrow="STUDENT REGISTRATION"
+    title="Course enrollments"
+    subtitle="Enroll students and review each course roster."
+    :count="enrollmentsStore.enrollments.length"
+    count-label="in selected course"
+  />
 
-  <p v-if="feedback" class="notice success" role="status">{{ feedback }}</p>
-  <p v-if="formError" class="notice error" role="alert">{{ formError }}</p>
-  <p v-if="studentsStore.error" class="notice error" role="alert">{{ studentsStore.error }}</p>
-  <p v-if="coursesStore.error" class="notice error" role="alert">{{ coursesStore.error }}</p>
-  <p v-if="enrollmentsStore.error" class="notice error" role="alert">{{ enrollmentsStore.error }}</p>
+  <FeedbackMessage variant="success" :message="feedback" />
+  <FeedbackMessage variant="error" :message="formError" />
+  <FeedbackMessage variant="error" :message="studentsStore.error" />
+  <FeedbackMessage variant="error" :message="coursesStore.error" />
+  <FeedbackMessage variant="error" :message="enrollmentsStore.error" />
 
   <section class="content-grid">
     <article class="card">
       <div class="card-heading">
-        <div class="icon-badge" aria-hidden="true">+</div>
+        <IconBadge>+</IconBadge>
         <div>
           <h2>Enroll a student</h2>
           <p>Choose existing records returned by the server.</p>

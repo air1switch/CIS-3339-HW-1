@@ -1,5 +1,8 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue';
+import FeedbackMessage from '../components/FeedbackMessage.vue';
+import IconBadge from '../components/IconBadge.vue';
+import PageHeading from '../components/PageHeading.vue';
 import { useStudentsStore } from '../stores/students';
 
 const store = useStudentsStore();
@@ -61,26 +64,22 @@ async function deleteStudent(student) {
 </script>
 
 <template>
-  <section class="page-heading">
-    <div>
-      <p class="eyebrow">CAMPUS DIRECTORY</p>
-      <h1>Student management</h1>
-      <p class="subtitle">Keep student records organized and easy to find.</p>
-    </div>
-    <div class="record-count" aria-live="polite">
-      <span class="count-number">{{ displayedStudents.length }}</span>
-      <span>visible students</span>
-    </div>
-  </section>
+  <PageHeading
+    eyebrow="CAMPUS DIRECTORY"
+    title="Student management"
+    subtitle="Keep student records organized and easy to find."
+    :count="displayedStudents.length"
+    count-label="visible students"
+  />
 
-  <p v-if="feedback" class="notice success" role="status">{{ feedback }}</p>
-  <p v-if="formError" class="notice error" role="alert">{{ formError }}</p>
-  <p v-if="store.error" class="notice error" role="alert">{{ store.error }}</p>
+  <FeedbackMessage variant="success" :message="feedback" />
+  <FeedbackMessage variant="error" :message="formError" />
+  <FeedbackMessage variant="error" :message="store.error" />
 
   <section class="content-grid">
     <article class="card form-card">
       <div class="card-heading">
-        <div class="icon-badge" aria-hidden="true">+</div>
+        <IconBadge>+</IconBadge>
         <div>
           <h2>Add a student</h2>
           <p>Enter the student's contact and ID details.</p>

@@ -51,6 +51,25 @@ npm start
 
 Make sure MongoDB Community Edition is running locally before starting the application. The checked-in `.env` uses `mongodb://127.0.0.1:27017/cis3339_homework1`; the server starts at `http://localhost:3000` and serves the production frontend there.
 
+#### Windows setup and startup
+
+Start the MongoDB Windows service from PowerShell running as Administrator:
+
+```powershell
+Start-Service MongoDB
+Get-Service MongoDB
+```
+
+Confirm the service status is `Running`. Then, from a regular PowerShell window at the repository root, install dependencies, build the frontend, and start the application:
+
+```powershell
+npm.cmd install
+npm.cmd run build
+npm.cmd start
+```
+
+Open [http://localhost:3000](http://localhost:3000). The connection string and port are configured in the committed `.env` file. Stop the application with `Ctrl+C` in its terminal; stop MongoDB separately with `Stop-Service MongoDB` from Administrator PowerShell.
+
 The application includes student management, course management, and course enrollment, with MongoDB persistence and cascading enrollment cleanup when a student or course is deleted.
 
 For frontend development with Vite, run `npm run dev` in one terminal and `npm start` in another. The Vite server proxies `/api` requests to the Express server.

@@ -1,5 +1,8 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue';
+import FeedbackMessage from '../components/FeedbackMessage.vue';
+import IconBadge from '../components/IconBadge.vue';
+import PageHeading from '../components/PageHeading.vue';
 import { useCoursesStore } from '../stores/courses';
 
 const store = useCoursesStore();
@@ -45,26 +48,22 @@ async function deleteCourse(course) {
 </script>
 
 <template>
-  <section class="page-heading">
-    <div>
-      <p class="eyebrow">ACADEMIC CATALOG</p>
-      <h1>Course management</h1>
-      <p class="subtitle">Maintain the courses available for student enrollment.</p>
-    </div>
-    <div class="record-count" aria-live="polite">
-      <span class="count-number">{{ store.courses.length }}</span>
-      <span>courses</span>
-    </div>
-  </section>
+  <PageHeading
+    eyebrow="ACADEMIC CATALOG"
+    title="Course management"
+    subtitle="Maintain the courses available for student enrollment."
+    :count="store.courses.length"
+    count-label="courses"
+  />
 
-  <p v-if="feedback" class="notice success" role="status">{{ feedback }}</p>
-  <p v-if="formError" class="notice error" role="alert">{{ formError }}</p>
-  <p v-if="store.error" class="notice error" role="alert">{{ store.error }}</p>
+  <FeedbackMessage variant="success" :message="feedback" />
+  <FeedbackMessage variant="error" :message="formError" />
+  <FeedbackMessage variant="error" :message="store.error" />
 
   <section class="content-grid">
     <article class="card">
       <div class="card-heading">
-        <div class="icon-badge" aria-hidden="true">+</div>
+        <IconBadge>+</IconBadge>
         <div>
           <h2>Add a course</h2>
           <p>Provide a unique course ID and its name.</p>
